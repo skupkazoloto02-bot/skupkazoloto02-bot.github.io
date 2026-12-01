@@ -124,6 +124,18 @@ header .btn{min-height:44px;padding:10px 18px;font-size:14px;border-radius:12px}
 .result p{margin:0;color:var(--muted);font-size:13px}
 .calc .btn{width:100%}
 .calc .note{font-size:12.5px;color:#5E7976;margin:12px 0 0;text-align:center}
+.sel{position:relative;background:var(--bg);border-radius:14px}
+.sel select{appearance:none;-webkit-appearance:none;width:100%;background:transparent;border:0;color:var(--gold);font:800 18px var(--body);padding:13px 44px 13px 18px;cursor:pointer}
+.sel select option{color:#13201f;background:#fff}
+.sel::after{content:"";position:absolute;right:18px;top:50%;width:10px;height:10px;border-right:2.5px solid var(--gold);border-bottom:2.5px solid var(--gold);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.sel:focus-within{outline:2px solid var(--gold-deep);outline-offset:2px}
+.sel select:focus{outline:none}
+.seg.two{grid-template-columns:1fr 1fr}
+.seg label.na{opacity:.4}
+.iph-split{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
+.iph-split .list-card{margin-top:24px}
+@media (max-width:860px){.iph-split{grid-template-columns:1fr;gap:24px}}
+@media (max-width:480px){.seg.four label{font-size:13.5px}#iph .seg.cond{grid-template-columns:1fr 1fr}}
 
 /* Цены */
 .prices-wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
@@ -440,23 +452,68 @@ footer .legal{max-width:60em}
   </section>
 
   <section id="iphone">
-    <div class="wrap split">
+    <div class="wrap iph-split">
       <div>
         <div class="eyebrow">Второе направление</div>
         <h2>Скупка <em>iPhone</em></h2>
-        <p class="lead">Покупаем iPhone в любом состоянии: новые, б/у, с трещинами на экране. Проверяем при вас и платим сразу.</p>
-        <a class="btn btn-wa" href="https://wa.me/77052425456?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D1%82%D1%8C%20iPhone" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Оценить iPhone</a>
+        <p class="lead">Покупаем iPhone новые и б/у, с царапинами и без коробки. Выберите модель и состояние, калькулятор покажет примерную сумму. Проверяем телефон при вас и платим сразу.</p>
+        <div class="list-card">
+          <h3>Что взять с собой</h3>
+          <ul>
+            <li>удостоверение личности</li>
+            <li>сам iPhone, заряженный</li>
+            <li>коробку, если есть: с ней цена выше</li>
+          </ul>
+          <p class="warn">Перед продажей выйдите из Apple ID и отключите «Найти iPhone». Телефон должен быть вашим.</p>
+        </div>
       </div>
-      <div class="list-card">
-        <h3>Для быстрой оценки напишите</h3>
-        <ul>
-          <li>модель и объём памяти</li>
-          <li>состояние корпуса и экрана</li>
-          <li>ёмкость аккумулятора в процентах</li>
-          <li>есть ли коробка и зарядка</li>
-        </ul>
-        <p class="warn">Перед продажей выйдите из Apple ID и отключите «Найти iPhone». Телефон должен быть вашим.</p>
-      </div>
+      <form class="calc" id="iph" autocomplete="off">
+        <h2>Калькулятор iPhone</h2>
+        <p class="hint">Сколько дадим за ваш телефон</p>
+        <label class="field" for="iph-model">
+          <span>Модель</span>
+          <span class="sel"><select id="iph-model" name="model"></select></span>
+        </label>
+        <div class="field">
+          <span>Память</span>
+          <div class="seg four" role="radiogroup" aria-label="Память">
+            <input type="radio" name="mem" id="m128" value="128"><label for="m128">128 ГБ</label>
+            <input type="radio" name="mem" id="m256" value="256" checked><label for="m256">256 ГБ</label>
+            <input type="radio" name="mem" id="m512" value="512"><label for="m512">512 ГБ</label>
+            <input type="radio" name="mem" id="m1024" value="1024"><label for="m1024">1 ТБ</label>
+          </div>
+        </div>
+        <div class="field">
+          <span>Корпус и экран</span>
+          <div class="seg four cond" role="radiogroup" aria-label="Состояние">
+            <input type="radio" name="cond" id="c0" value="ok" checked><label for="c0">Как новый</label>
+            <input type="radio" name="cond" id="c1" value="s"><label for="c1">Мелкие царапины</label>
+            <input type="radio" name="cond" id="c2" value="d"><label for="c2">Глубокие царапины</label>
+            <input type="radio" name="cond" id="c3" value="x"><label for="c3">Трещина</label>
+          </div>
+        </div>
+        <div class="field">
+          <span>Коробка</span>
+          <div class="seg two" role="radiogroup" aria-label="Коробка">
+            <input type="radio" name="box" id="b1" value="1" checked><label for="b1">Есть</label>
+            <input type="radio" name="box" id="b0" value="0"><label for="b0">Нет</label>
+          </div>
+        </div>
+        <div class="field">
+          <span>Face ID</span>
+          <div class="seg two" role="radiogroup" aria-label="Face ID">
+            <input type="radio" name="fid" id="f1" value="1" checked><label for="f1">Работает</label>
+            <input type="radio" name="fid" id="f0" value="0"><label for="f0">Не работает</label>
+          </div>
+        </div>
+        <div class="result" aria-live="polite">
+          <small>Вы получите</small>
+          <output id="iph-sum">—</output>
+          <p id="iph-why">Точную сумму назовём после проверки телефона.</p>
+        </div>
+        <a class="btn btn-gold" id="iph-wa" href="https://wa.me/77052425456" target="_blank" rel="noopener">Отправить заявку в WhatsApp</a>
+        <p class="note">Перед покупкой проверяем iCloud, аккумулятор и оригинальность деталей.</p>
+      </form>
     </div>
   </section>
 
@@ -601,7 +658,67 @@ footer .legal{max-width:60em}
   var f=document.querySelector('.wa-float');if(!f||!('IntersectionObserver' in window))return;
   var vis=new Set();
   var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target)});f.classList.toggle('hide',vis.size>0)});
-  ['.hero .cta','#calc-wa','#contacts .btns'].forEach(function(s){var el=document.querySelector(s);if(el)io.observe(el)});
+  ['.hero .cta','#calc-wa','#iph-wa','#contacts .btns'].forEach(function(s){var el=document.querySelector(s);if(el)io.observe(el)});
+})();
+/* Калькулятор iPhone: цена с коробкой и вычеты. Таблица «iPhone» в Google Sheets подменяет эти цифры */
+(function(){
+  var form=document.getElementById('iph');if(!form)return;
+  var MEM=['128','256','512','1024'],MEML={'128':'128 ГБ','256':'256 ГБ','512':'512 ГБ','1024':'1 ТБ'};
+  var MODELS=['iPhone 13','iPhone 13 mini','iPhone 13 Pro','iPhone 13 Pro Max','iPhone 14','iPhone 14 Plus','iPhone 14 Pro','iPhone 14 Pro Max','iPhone 15','iPhone 15 Plus','iPhone 15 Pro','iPhone 15 Pro Max','iPhone 16e','iPhone 16','iPhone 16 Plus','iPhone 16 Pro','iPhone 16 Pro Max','iPhone 17','iPhone Air','iPhone 17 Pro','iPhone 17 Pro (eSIM)','iPhone 17 Pro Max','iPhone 18 Pro','iPhone 18 Pro Max'];
+  function r(a,nb,s,d,f){return {p:{'128':a[0],'256':a[1],'512':a[2],'1024':a[3]},nb:nb,s:s,d:d,f:f}}
+  var D={
+    'iPhone 14 Pro':r([160000,170000,175000,0],-10000,-15000,-30000,-100000),
+    'iPhone 14 Pro Max':r([170000,180000,190000,0],-10000,-15000,-30000,-100000),
+    'iPhone 15 Pro':r([190000,200000,210000,220000],-10000,-20000,-40000,-150000),
+    'iPhone 15 Pro Max':r([0,280000,290000,300000],-10000,-20000,-40000,-150000),
+    'iPhone 16e':r([110000,0,0,0],-10000,null,-40000,null),
+    'iPhone 16 Plus':r([200000,210000,220000,0],-10000,null,null,null),
+    'iPhone 16 Pro':r([270000,290000,300000,310000],-10000,null,-40000,null),
+    'iPhone 16 Pro Max':r([0,0,370000,380000],-10000,null,-40000,null),
+    'iPhone 17':r([0,230000,0,0],-10000,-20000,-40000,null),
+    'iPhone 17 Pro':r([0,360000,0,0],-10000,-20000,-60000,null),
+    'iPhone 17 Pro (eSIM)':r([0,350000,0,0],-10000,-20000,-60000,null)
+  };
+  var sel=document.getElementById('iph-model');
+  function money(n){return Math.floor(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₸'}
+  function fillSel(){var cur=sel.value||'iPhone 15 Pro';sel.innerHTML=MODELS.map(function(m){return '<option>'+m+'</option>'}).join('');sel.value=MODELS.indexOf(cur)>=0?cur:MODELS[0]}
+  function calc(){
+    var m=sel.value,d=D[m],mem=form.mem.value,cond=form.cond.value,box=form.box.value==='1',fid=form.fid.value==='1';
+    MEM.forEach(function(k){var l=form.querySelector('label[for="m'+k+'"]');l.classList.toggle('na',!!d&&!d.p[k])});
+    var sum=null,why='';
+    if(!d||!d.p[mem]){why='Эту модель оценим в WhatsApp: напишите, и мы назовём цену.'}
+    else if(cond==='x'){why='С трещиной цену назовём в WhatsApp по фото.'}
+    else{
+      sum=d.p[mem];var miss=false;
+      if(!box){if(d.nb==null)miss=true;else sum+=d.nb}
+      if(cond==='s'){if(d.s==null)miss=true;else sum+=d.s}
+      if(cond==='d'){if(d.d==null)miss=true;else sum+=d.d}
+      if(!fid){if(d.f==null)miss=true;else sum+=d.f}
+      if(miss||sum<=0){sum=null;why='С такими параметрами цену назовём в WhatsApp.'}
+      else why='Точную сумму назовём после проверки телефона.';
+    }
+    document.getElementById('iph-sum').textContent=sum?'до '+money(sum):'Цена в WhatsApp';
+    document.getElementById('iph-why').textContent=why;
+    var cl={ok:'как новый',s:'мелкие царапины',d:'глубокие царапины',x:'трещина'}[cond];
+    var t='Здравствуйте! Хочу продать '+m+' '+MEML[mem]+'. Состояние: '+cl+', коробка: '+(box?'есть':'нет')+', Face ID: '+(fid?'работает':'не работает')+'.'+(sum?' По калькулятору до '+money(sum)+'.':'')+' Сколько дадите?';
+    document.getElementById('iph-wa').href='https://wa.me/77052425456?text='+encodeURIComponent(t);
+  }
+  window.iphLoad=function(rows){
+    var h=rows[0]||[],c=-1;for(var i=0;i<h.length;i++){if(String(h[i]).trim()==='Модель'){c=i;break}}if(c<0)return;
+    var col={};h.forEach(function(x,i){x=String(x).trim().toLowerCase();if(i<=c)return;
+      if(/^128/.test(x))col['128']=i;else if(/^256/.test(x))col['256']=i;else if(/^512/.test(x))col['512']=i;else if(/^1\s*т/.test(x))col['1024']=i;
+      else if(/короб/.test(x))col.nb=i;else if(/мелк/.test(x))col.s=i;else if(/глуб/.test(x))col.d=i;else if(/face|фейс/.test(x))col.f=i});
+    function num(v){v=String(v==null?'':v).replace(/\s/g,'');if(!/[0-9]/.test(v))return null;var n=parseInt(v.replace(/[^0-9-]/g,''),10);return isNaN(n)?null:n}
+    var nd={},nm=[],any=false;
+    for(var j=1;j<rows.length;j++){var name=String(rows[j][c]||'').trim();if(!/^iphone/i.test(name))continue;nm.push(name);
+      var p={},has=false;MEM.forEach(function(k){var v=col[k]!=null?num(rows[j][col[k]]):null;p[k]=v&&v>0?v:0;if(p[k])has=true});
+      if(has){any=true;var g=function(k){if(col[k]==null)return null;var v=num(rows[j][col[k]]);return v==null?null:-Math.abs(v)};nd[name]={p:p,nb:g('nb'),s:g('s'),d:g('d'),f:g('f')}}}
+    if(any&&nm.length){D=nd;MODELS=nm;fillSel();calc()}
+  };
+  fillSel();
+  form.addEventListener('input',calc);form.addEventListener('change',calc);
+  form.addEventListener('submit',function(e){e.preventDefault()});
+  calc();
 })();
 /* Цены и калькулятор */
 (function(){
@@ -631,12 +748,12 @@ footer .legal{max-width:60em}
   function parse(t){return t.trim().split(/\r?\n/).map(function(l){var o=[],c='',q=false;for(var i=0;i<l.length;i++){var ch=l[i];if(q){if(ch=='"'&&l[i+1]=='"'){c+='"';i++}else if(ch=='"'){q=false}else{c+=ch}}else if(ch=='"'){q=true}else if(ch==','){o.push(c);c=''}else{c+=ch}}o.push(c);return o})}
   fetch(SHEET+'&t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
     var rows=parse(t);if(rows.length<2)return;
-    var last=null;for(var i=rows.length-1;i>0;i--){if(rows[i].slice(1).some(function(x){return /[0-9]/.test(x)})){last=rows[i];break}}
-    if(!last)return;
-    var np={date:last[0]},ok=false;
-    rows[0].forEach(function(h,i){if(!i)return;var p=String(h).trim().split(/\s+/),pr=p[0];if(!/^(375|585|750|999)$/.test(pr)||/^изд/i.test(p[1]||''))return;
-      var n=parseInt(String(last[i]).replace(/[^0-9]/g,''),10);if(n){np[pr]=n;ok=true}});
-    if(ok){P=fill(np);renderTable();calc()}
+    var gc={};rows[0].forEach(function(h,i){if(!i)return;var p=String(h).trim().split(/\s+/),pr=p[0];if(/^(375|585|750|999)$/.test(pr)&&!/^изд/i.test(p[1]||'')&&!(pr in gc))gc[pr]=i});
+    var last=null;for(var i=rows.length-1;i>0;i--){if(/[0-9]/.test(rows[i][0]||'')&&Object.keys(gc).some(function(k){return /[0-9]/.test(rows[i][gc[k]]||'')})){last=rows[i];break}}
+    if(last){var np={date:last[0]},ok=false;
+      Object.keys(gc).forEach(function(pr){var n=parseInt(String(last[gc[pr]]||'').replace(/[^0-9]/g,''),10);if(n){np[pr]=n;ok=true}});
+      if(ok){P=fill(np);renderTable();calc()}}
+    if(window.iphLoad)window.iphLoad(rows);
   }).catch(function(){});
 })();
 </script>
