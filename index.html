@@ -397,13 +397,13 @@ footer .legal{max-width:60em}
           <table>
             <thead><tr><th>Проба</th><th>Цена за 1 г</th></tr></thead>
             <tbody id="ptable">
-              <tr><td><span class="probe-tag">999</span>проба</td><td class="p">47 500 ₸</td></tr>
-              <tr><td><span class="probe-tag">750</span>проба</td><td class="p">35 000 ₸</td></tr>
-              <tr><td><span class="probe-tag">585</span>проба</td><td class="p">28 000 ₸</td></tr>
-              <tr><td><span class="probe-tag">375</span>проба</td><td class="p">16 000 ₸</td></tr>
+              <tr><td><span class="probe-tag">999</span>проба</td><td class="p">до 52 900 ₸</td></tr>
+              <tr><td><span class="probe-tag">750</span>проба</td><td class="p">до 39 700 ₸</td></tr>
+              <tr><td><span class="probe-tag">585</span>проба</td><td class="p">до 31 000 ₸</td></tr>
+              <tr><td><span class="probe-tag">375</span>проба</td><td class="p">до 19 800 ₸</td></tr>
             </tbody>
           </table>
-          <p class="pdate" id="price-date">Цены на 20.11.2026. Точную сумму назовём после оценки при вас.</p>
+          <p class="pdate" id="price-date">Цены на 01.12.2026. Точную сумму назовём после оценки при вас.</p>
         </div>
         <div class="facts">
           <div class="fact">
@@ -606,23 +606,23 @@ footer .legal{max-width:60em}
 /* Цены и калькулятор */
 (function(){
   var SHEET='https://docs.google.com/spreadsheets/d/e/2PACX-1vQpdJHfU33nDp6OAZuPI79jzwnQ2v9_IxktRNEzVolOvaIo4pFCcafwkZtsri5AYVqDQpn0j8POXmG9/pub?gid=1813527192&single=true&output=csv';
-  var P={date:'20.11.2026','999':47500,'750':35000,'585':28000,'375':16000};
+  var P={date:'01.12.2026','999':52900,'750':39700,'585':31000,'375':19800};
   var ORDER=['999','750','585','375'];
   function fill(p){if(!p['375']&&p['585'])p['375']=Math.floor(p['585']*375/585/100)*100;return p}
   function money(n){return Math.floor(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₸'}
   function ddmm(s){return String(s).trim().replace(/^(\d)\./,'0$1.')}
   function stale(s){var m=String(s).trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);return !!m&&Date.now()-new Date(+m[3],+m[2]-1,+m[1]).getTime()>2*864e5}
   function renderTable(){
-    document.getElementById('ptable').innerHTML=ORDER.map(function(pr){var v=P[pr];return '<tr><td><span class="probe-tag">'+pr+'</span>проба</td><td class="p">'+(v?money(v):'—')+'</td></tr>'}).join('');
+    document.getElementById('ptable').innerHTML=ORDER.map(function(pr){var v=P[pr];return '<tr><td><span class="probe-tag">'+pr+'</span>проба</td><td class="p">'+(v?'до '+money(v):'—')+'</td></tr>'}).join('');
     document.getElementById('price-date').textContent='Цены на '+ddmm(P.date)+'. '+(stale(P.date)?'Цена меняется каждый день, актуальную уточните в WhatsApp. ':'')+'Точную сумму назовём после оценки при вас.';
     document.getElementById('calc-date').textContent='Расчёт по ценам на '+ddmm(P.date)+'. Точную сумму назовём после оценки при вас.';
   }
   var form=document.getElementById('calc'),w=document.getElementById('w');
   function calc(){
     var pr=form.probe.value,rate=P[pr]||0,g=parseFloat(String(w.value).replace(',','.').replace(/[^0-9.]/g,''))||0,sum=rate*g;
-    document.getElementById('sum').textContent=money(sum);
-    document.getElementById('rate-v').textContent=rate?money(rate):'—';
-    var t='Здравствуйте! Хочу сдать золото: '+pr+' проба'+(g?', '+String(w.value).trim()+' г. По калькулятору '+money(sum):'')+'. Когда можно подойти?';
+    document.getElementById('sum').textContent=(sum?'до ':'')+money(sum);
+    document.getElementById('rate-v').textContent=rate?'до '+money(rate):'—';
+    var t='Здравствуйте! Хочу сдать золото: '+pr+' проба'+(g?', '+String(w.value).trim()+' г. По калькулятору до '+money(sum):'')+'. Когда можно подойти?';
     document.getElementById('calc-wa').href='https://wa.me/77052425456?text='+encodeURIComponent(t);
   }
   form.addEventListener('input',calc);form.addEventListener('change',calc);
