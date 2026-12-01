@@ -456,7 +456,7 @@ footer .legal{max-width:60em}
       <div>
         <div class="eyebrow">Второе направление</div>
         <h2>Скупка <em>iPhone</em></h2>
-        <p class="lead">Покупаем iPhone новые и б/у, с царапинами и без коробки. Выберите модель и состояние, калькулятор покажет примерную сумму. Проверяем телефон при вас и платим сразу.</p>
+        <p class="lead">Покупаем iPhone новые и б/у, с царапинами и без коробки. Выберите модель и память, калькулятор покажет максимальную оценку. Точную цену назовём после проверки на месте и заплатим сразу.</p>
         <div class="list-card">
           <h3>Что взять с собой</h3>
           <ul>
@@ -469,7 +469,7 @@ footer .legal{max-width:60em}
       </div>
       <form class="calc" id="iph" autocomplete="off">
         <h2>Калькулятор iPhone</h2>
-        <p class="hint">Сколько дадим за ваш телефон</p>
+        <p class="hint">Максимальная цена за ваш телефон</p>
         <label class="field" for="iph-model">
           <span>Модель</span>
           <span class="sel"><select id="iph-model" name="model"></select></span>
@@ -484,32 +484,16 @@ footer .legal{max-width:60em}
           </div>
         </div>
         <div class="field">
-          <span>Корпус и экран</span>
-          <div class="seg four cond" role="radiogroup" aria-label="Состояние">
-            <input type="radio" name="cond" id="c0" value="ok" checked><label for="c0">Как новый</label>
-            <input type="radio" name="cond" id="c1" value="s"><label for="c1">Мелкие царапины</label>
-            <input type="radio" name="cond" id="c2" value="d"><label for="c2">Глубокие царапины</label>
-            <input type="radio" name="cond" id="c3" value="x"><label for="c3">Трещина</label>
-          </div>
-        </div>
-        <div class="field">
           <span>Коробка</span>
           <div class="seg two" role="radiogroup" aria-label="Коробка">
             <input type="radio" name="box" id="b1" value="1" checked><label for="b1">Есть</label>
             <input type="radio" name="box" id="b0" value="0"><label for="b0">Нет</label>
           </div>
         </div>
-        <div class="field">
-          <span>Face ID</span>
-          <div class="seg two" role="radiogroup" aria-label="Face ID">
-            <input type="radio" name="fid" id="f1" value="1" checked><label for="f1">Работает</label>
-            <input type="radio" name="fid" id="f0" value="0"><label for="f0">Не работает</label>
-          </div>
-        </div>
         <div class="result" aria-live="polite">
-          <small>Вы получите</small>
+          <small>Максимальная оценка</small>
           <output id="iph-sum">—</output>
-          <p id="iph-why">Точную сумму назовём после проверки телефона.</p>
+          <p id="iph-why">Точную цену назовём после осмотра на месте.</p>
         </div>
         <a class="btn btn-gold" id="iph-wa" href="https://wa.me/77052425456" target="_blank" rel="noopener">Отправить заявку в WhatsApp</a>
         <p class="note">Перед покупкой проверяем iCloud, аккумулятор и оригинальность деталей.</p>
@@ -683,24 +667,14 @@ footer .legal{max-width:60em}
   function money(n){return Math.floor(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₸'}
   function fillSel(){var cur=sel.value||'iPhone 15 Pro';sel.innerHTML=MODELS.map(function(m){return '<option>'+m+'</option>'}).join('');sel.value=MODELS.indexOf(cur)>=0?cur:MODELS[0]}
   function calc(){
-    var m=sel.value,d=D[m],mem=form.mem.value,cond=form.cond.value,box=form.box.value==='1',fid=form.fid.value==='1';
+    var m=sel.value,d=D[m],mem=form.mem.value,box=form.box.value==='1';
     MEM.forEach(function(k){var l=form.querySelector('label[for="m'+k+'"]');l.classList.toggle('na',!!d&&!d.p[k])});
     var sum=null,why='';
     if(!d||!d.p[mem]){why='Эту модель оценим в WhatsApp: напишите, и мы назовём цену.'}
-    else if(cond==='x'){why='С трещиной цену назовём в WhatsApp по фото.'}
-    else{
-      sum=d.p[mem];var miss=false;
-      if(!box){if(d.nb==null)miss=true;else sum+=d.nb}
-      if(cond==='s'){if(d.s==null)miss=true;else sum+=d.s}
-      if(cond==='d'){if(d.d==null)miss=true;else sum+=d.d}
-      if(!fid){if(d.f==null)miss=true;else sum+=d.f}
-      if(miss||sum<=0){sum=null;why='С такими параметрами цену назовём в WhatsApp.'}
-      else why='Точную сумму назовём после проверки телефона.';
-    }
+    else{sum=d.p[mem];if(!box)sum+=(d.nb==null?-10000:d.nb);if(sum<=0)sum=null;why='Точную цену назовём после осмотра на месте.'}
     document.getElementById('iph-sum').textContent=sum?'до '+money(sum):'Цена в WhatsApp';
     document.getElementById('iph-why').textContent=why;
-    var cl={ok:'как новый',s:'мелкие царапины',d:'глубокие царапины',x:'трещина'}[cond];
-    var t='Здравствуйте! Хочу продать '+m+' '+MEML[mem]+'. Состояние: '+cl+', коробка: '+(box?'есть':'нет')+', Face ID: '+(fid?'работает':'не работает')+'.'+(sum?' По калькулятору до '+money(sum)+'.':'')+' Сколько дадите?';
+    var t='Здравствуйте! Хочу продать '+m+' '+MEML[mem]+', коробка: '+(box?'есть':'нет')+'.'+(sum?' На сайте максимальная оценка до '+money(sum)+'.':'')+' Когда можно подойти на оценку?';
     document.getElementById('iph-wa').href='https://wa.me/77052425456?text='+encodeURIComponent(t);
   }
   window.iphLoad=function(rows){
